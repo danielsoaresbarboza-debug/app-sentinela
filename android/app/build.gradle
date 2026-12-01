@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'br.sentinela.ofdia'
+  compileSdk 34
+  defaultConfig {
+    applicationId 'br.sentinela.ofdia'
+    minSdk 24
+    targetSdk 34
+    versionCode (System.getenv('VCODE') ?: '1') as int
+    versionName (System.getenv('VNAME') ?: '1.0')
+  }
+  signingConfigs {
+    rel { storeFile file('sentinela.jks'); storePassword 'sentinela-teste'; keyAlias 'sentinela'; keyPassword 'sentinela-teste' }
+  }
+  buildTypes { release { minifyEnabled false; signingConfig signingConfigs.rel } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
