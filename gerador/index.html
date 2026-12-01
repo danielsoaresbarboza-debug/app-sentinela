@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sentinela · Gerador de código</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#0b0f0a;--bg2:#161d14;--txt:#eef1e8;--mut:#a9b3a0;--brass:#c9a24a;--brass2:#e8c46a;--ok:#4caf6e;--bad:#e2675a;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#24301c,var(--bg) 60%) fixed;color:var(--txt);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 16px 120px}
+.k{font-size:.74rem;letter-spacing:.2em;font-weight:800;color:var(--brass2);text-transform:uppercase}
+h1{font-size:1.6rem;margin:4px 0 6px}h2{font-size:1.08rem;margin:0 0 10px}
+.mut{color:var(--mut)}.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),var(--bg2);border:1px solid rgba(255,255,255,.08);border-top-color:rgba(255,255,255,.22);border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 14px 30px -16px #000}
+.warn{border-color:rgba(255,140,120,.45);background:linear-gradient(160deg,rgba(194,69,58,.25),rgba(90,20,15,.3));font-size:.86rem}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{min-height:50px;padding:0 18px;border-radius:16px;border:1px solid rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.3);background:rgba(255,255,255,.07);font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri{background:linear-gradient(180deg,#f1d98f,var(--brass) 55%,#8f6f22);color:#1a160a;border:0}
+.btn.sm{min-height:42px;padding:0 12px;font-size:.92rem}.btns{display:flex;gap:10px;flex-wrap:wrap}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:300px;margin:14px auto}.pad button{height:62px;border-radius:18px;font-size:1.45rem;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.dots{display:flex;gap:12px;justify-content:center;margin:10px 0}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--brass2)}.dots i.on{background:var(--brass2)}
+.err{text-align:center;color:#ffb4a8;font-weight:700;min-height:22px}
+.grp{font-size:.76rem;letter-spacing:.14em;font-weight:800;color:var(--brass2);text-transform:uppercase;margin:16px 2px 6px;display:flex;justify-content:space-between}
+.row{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.row .nm{flex:1;min-width:0;font-weight:600}.row.off .nm{opacity:.45;text-decoration:line-through}
+.st{display:flex;flex-direction:column;align-items:center;gap:2px}.st small{font-size:.68rem;color:var(--mut);font-weight:700}
+.st div{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}.st button{width:34px;height:36px;border:0;background:rgba(255,255,255,.06);font-size:1.1rem}.st b{min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
+.tot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tot div{text-align:center;padding:12px;border-radius:16px;background:rgba(255,255,255,.05)}.tot b{display:block;font-size:1.8rem;color:#7cc8ff}.tot small{color:var(--mut);font-weight:700}
+input,select,textarea{font:inherit;color:var(--txt);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+textarea{font-family:ui-monospace,monospace;font-size:.78rem;min-height:120px}
+.mrow{display:grid;grid-template-columns:1.2fr 1.2fr .7fr 1.2fr auto;gap:6px;margin:6px 0}.mrow input{padding:8px;font-size:.88rem}
+.x{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:rgba(226,103,90,.15);color:#ffb4a8}
+.hide{display:none!important}.chk{width:auto}
+@media(max-width:520px){.mrow{grid-template-columns:1fr 1fr}.mrow .x{grid-column:span 2;width:100%}}
+</style></head><body><div class="wrap">
+<div class="k">Sentinela · 2ª Seção</div><h1>Gerador de código do armamento</h1>
+<div class="card warn"><b>Uso restrito.</b> Esta página não guarda nada: os números lançados aqui viram um código criptografado que só o app Sentinela abre. Envie o código ao Oficial de Dia, que cola em Armamento › Colar código.</div>
+
+<div id="lk" class="card"><h2 style="text-align:center">Senha do armamento</h2><div class="dots" id="dots"></div><div class="err" id="err"></div><div class="pad" id="pad"></div></div>
+
+<div id="ed" class="hide">
+ <div class="card"><h2>Abrir um código anterior (opcional)</h2><p class="mut" style="font-size:.88rem;margin:0 0 8px">Para mudar só um posto, cole o último código gerado e ajuste.</p>
+  <textarea id="old" placeholder="SNTA2.…"></textarea><div class="err" id="olderr"></div><div class="btns"><button class="btn sm" id="oldok">Carregar código</button></div></div>
+ <div class="card"><h2>Totais</h2><div class="tot"><div><b id="tfz">0</b><small>fuzis</small></div><div><b id="tps" style="color:#f2b45a">0</b><small>pistolas</small></div><div><b id="tq" style="color:var(--txt)">0</b><small>militares</small></div></div>
+  <label class="mut" style="font-size:.86rem;display:block;margin-top:12px">Fuzil da guarnição</label><select id="pad2"><option value="ia2">IA2 5,56</option><option value="fal">FAL 7,62</option></select></div>
+ <div class="card"><h2>Guarnição</h2><p class="mut" style="font-size:.86rem;margin:0">Fz = fuzis · Pst = pistolas · Mil = militares. Desmarque o posto que não estiver ativo.</p><div id="gu"></div>
+  <div class="btns" style="margin-top:12px"><input id="nf" placeholder="Nova função ou posto" style="flex:1"><select id="ng" style="width:auto"></select><button class="btn sm" id="nadd">+ Incluir</button></div></div>
+ <div class="card"><h2>Munição</h2><div class="mrow mut" style="font-size:.74rem;font-weight:700"><span>Tipo</span><span>Lote</span><span>Prevista</span><span>Local</span><span></span></div><div id="mu"></div>
+  <div class="btns" style="margin-top:8px"><button class="btn sm" id="madd">+ Item de munição</button></div></div>
+ <div class="card"><h2>Código para o Oficial de Dia</h2><div class="btns"><button class="btn pri" id="gen" style="flex:1">Gerar código</button></div>
+  <textarea id="out" readonly class="hide" style="margin-top:12px"></textarea><div class="btns hide" id="outb" style="margin-top:10px"><button class="btn sm" id="cp">Copiar código</button></div>
+  <p class="mut" style="font-size:.82rem">Passe o código por canal funcional. Mesmo que alguém o veja, sem o app e a senha não dá para ler.</p></div>
+</div>
+<p class="mut" style="text-align:center;font-size:.78rem">Gerador · versão 1.10.0</p>
+</div>
+<script>
+const GER={"iv": "CZBk7tCd3PaL2fjo", "ct": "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", "w": [{"s": "TbrfEkT6oDEMFjYfZYpLrw==", "i": "/s3hThh3jA/u/BsJ", "k": "kck1m9pgcdnnLx+lyZpcXhiKXh+5TXCFe30PGcQ6UyI+DigyGbjAhpbuox5QQYvc", "len": 8}], "lens": [8], "len": 8, "iter": 310000};const LC=[['gfsb','Guarda do FSB'],['gpai','Guarda do Paiol'],['ofd','Of Dia e Adjunto'],['sgt','Sargentos de Dia'],['mot','Motoristas'],['out','Outros'],['pl','Plantões e cancelas (desarmados)']];
+const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),b64e=u=>btoa(String.fromCharCode(...u));
+let AKEY=null,TK=null,G=[],M=[],pin='';
+async function open_(p){for(const w of GER.w){if(w.len!==p.length)continue;try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
+ const kek=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64d(w.s),iterations:GER.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ const mk=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(w.i)},kek,b64d(w.k));const key=await crypto.subtle.importKey('raw',mk,'AES-GCM',false,['decrypt']);
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(GER.iv)},key,b64d(GER.ct))))}catch(e){}}return null}
+async function tk(a){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(a),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:new TextEncoder().encode('sentinela-codigo-armamento-v2'),iterations:310000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+const L=GER.w[0].len;function dots(){$('#dots').innerHTML=Array.from({length:L},(_,i)=>`<i class="${i<pin.length?'on':''}"></i>`).join('')}
+$('#pad').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}">${k}</button>`).join('');dots();
+$('#pad').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k==='⌫')pin=pin.slice(0,-1);else if(pin.length<L)pin+=k;dots();
+ if(pin.length===L){$('#err').textContent='Abrindo…';const r=await open_(pin);pin='';dots();if(!r){$('#err').textContent='Senha incorreta';return}
+  AKEY=r.akey;TK=await tk(AKEY);G=r.tpl.map(([f,fz,ps,q,k,lc,off],i)=>({id:'g'+i,f,fz:0,ps:0,q:0,k:k||'',lc,off:!!off,nome:'',tp:'',ars:'',mun:0}));M=[];
+  $('#lk').classList.add('hide');$('#ed').classList.remove('hide');draw()}};
+$('#ng').innerHTML=LC.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
+function draw(){const t={fz:0,ps:0,q:0};G.filter(g=>!g.off).forEach(g=>{t.fz+=+g.fz||0;t.ps+=+g.ps||0;t.q+=+g.q||0});$('#tfz').textContent=t.fz;$('#tps').textContent=t.ps;$('#tq').textContent=t.q;
+ const st=(g,k,l)=>`<div class="st"><small>${l}</small><div><button data-s="${g.id}|${k}|-1">−</button><b>${+g[k]||0}</b><button data-s="${g.id}|${k}|1">+</button></div></div>`;
+ $('#gu').innerHTML=LC.map(([lc,l])=>{const R=G.filter(g=>g.lc===lc);if(!R.length)return '';return `<div class="grp"><span>${l}</span></div>`+R.map(g=>`<div class="row ${g.off?'off':''}"><input type="checkbox" class="chk" data-o="${g.id}" ${g.off?'':'checked'} title="Posto ativo"><span class="nm">${esc(g.f)}</span>${st(g,'fz','Fz')}${st(g,'ps','Pst')}${st(g,'q','Mil')}<button class="x" data-d="${g.id}" title="Excluir">×</button></div>`).join('')}).join('');
+ $('#mu').innerHTML=M.map((r,i)=>`<div class="mrow"><input data-m="${i}|tp" value="${esc(r.tp)}" placeholder="Ex.: 7,62 mm"><input data-m="${i}|lote" value="${esc(r.lote)}" placeholder="Lote"><input data-m="${i}|prev" type="number" inputmode="numeric" value="${esc(r.prev)}"><input data-m="${i}|lc" value="${esc(r.lc)}" placeholder="Local"><button class="x" data-md="${i}">×</button></div>`).join('')||'<p class="mut" style="font-size:.88rem">Nenhum item.</p>';
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const[id,k,d]=b.dataset.s.split('|');const g=G.find(x=>x.id===id);g[k]=Math.max(0,(+g[k]||0)+ +d);draw()});
+ document.querySelectorAll('[data-o]').forEach(c=>c.onchange=()=>{G.find(x=>x.id===c.dataset.o).off=!c.checked;draw()});
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{G=G.filter(x=>x.id!==b.dataset.d);draw()});
+ document.querySelectorAll('[data-m]').forEach(inp=>inp.oninput=()=>{const[i,k]=inp.dataset.m.split('|');M[i][k]=k==='prev'?+inp.value||0:inp.value});
+ document.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{M.splice(+b.dataset.md,1);draw()});$('#out').classList.add('hide');$('#outb').classList.add('hide')}
+$('#nadd').onclick=()=>{const f=$('#nf').value.trim();if(!f)return;G.push({id:'g'+Date.now(),f,fz:0,ps:0,q:0,k:$('#ng').value==='pl'?'p':'',lc:$('#ng').value,off:false,nome:'',tp:'',ars:'',mun:0});$('#nf').value='';draw()};
+$('#madd').onclick=()=>{M.push({id:'m'+Date.now(),tp:'',lote:'',prev:0,lc:'Sala do Adjunto',obs:'S/A'});draw()};
+$('#oldok').onclick=async()=>{const p=$('#old').value.trim().replace(/\s+/g,'').split('.');if(p[0]!=='SNTA2'||p.length!==3){$('#olderr').textContent='Código inválido';return}
+ try{const r=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(p[1])},TK,b64d(p[2]))));if(r.arm&&r.arm.gu)G=r.arm.gu.map(g=>Object.assign({},g));if(r.arm&&r.arm.pad)$('#pad2').value=r.arm.pad;M=(r.mun&&r.mun.rows||[]).map(x=>Object.assign({},x));$('#olderr').textContent='';draw()}
+ catch(e){$('#olderr').textContent='Não abriu: código de outra senha ou incompleto'}};
+$('#gen').onclick=async()=>{const now=new Date().toISOString();const arm={v:4,pad:$('#pad2').value,ts:Date.now(),omFix:1,log:[{em:now,por:'2ª Seção',txt:'Dados recebidos da 2ª Seção'}],gu:G};const mun={v:1,rows:M.filter(r=>r.tp||r.prev)};
+ const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},TK,new TextEncoder().encode(JSON.stringify({arm,mun,em:now,por:'2ª Seção'}))));
+ const c='SNTA2.'+b64e(iv)+'.'+b64e(ct);$('#out').value=c;$('#out').classList.remove('hide');$('#outb').classList.remove('hide')};
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText($('#out').value)}catch(e){$('#out').select();document.execCommand('copy')}$('#cp').textContent='Copiado ✓'};
+</script></body></html>
