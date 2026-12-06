@@ -34,7 +34,7 @@ public class Widgets {
   /** recebe os dados do app e redesenha todos os widgets */
   public static void salvar(Context c, String json) {
     sp(c).edit().putString("dados", json).apply();
-    atualizarTodos(c);
+    atualizarTodos(c); Alarmes.agendar(c);
   }
   public static void atualizarTodos(Context c) {
     AppWidgetManager m = AppWidgetManager.getInstance(c);
@@ -68,8 +68,13 @@ public class Widgets {
     }
     try {
       JSONObject j = new JSONObject(js);
-      JSONArray it = j.optJSONArray("itens"); long now = System.currentTimeMillis();
+      long now = System.currentTimeMillis(); JSONArray it = j.optJSONArray("itens");
       int tot = j.optInt("tot"), feitas = j.optInt("feitas"), late = 0; JSONObject nx = null, dep = null;
+      JSONArray td = j.optJSONArray("todos"); String nxId = null;
+      if (td != null) { for (int i = 0; i < td.length(); i++) { JSONObject o = td.getJSONObject(i); if (o.optInt("f") != 1 && o.optLong("d") >= now - 60000) { nxId = o.optString("id"); break; } }
+        if (nxId == null) for (int i = 0; i < td.length(); i++) { JSONObject o = td.getJSONObject(i); if (o.optInt("f") != 1) { nxId = o.optString("id"); break; } } }
+      if (nxId != null) { Intent mk = new Intent(c, CkMarcar.class).setAction("sentinela.ck.um." + nxId).putExtra("id", nxId).putExtra("svc", j.optString("svc")).putExtra("v", true);
+        v.setOnClickPendingIntent(R.id.wg_ok, PendingIntent.getBroadcast(c, 500 + (nxId.hashCode() & 0xfff), mk, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT)); }
       if (it != null) for (int i = 0; i < it.length(); i++) {
         JSONObject o = it.getJSONObject(i); long d = o.optLong("d");
         if (d < now - 60000) late++;
@@ -101,7 +106,6 @@ public class Widgets {
     v.setOnClickPendingIntent(R.id.at_alt, lancar(c, "alt", 11));
     v.setOnClickPendingIntent(R.id.at_verb, lancar(c, "verb", 12));
     v.setOnClickPendingIntent(R.id.at_chav, abrir(c, "chaves", 13));
-    v.setOnClickPendingIntent(R.id.at_senh, abrir(c, "senhas", 14));
     v.setOnClickPendingIntent(R.id.at_pron, abrir(c, "pronto", 15));
     return v;
   }

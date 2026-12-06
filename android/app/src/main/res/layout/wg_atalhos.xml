@@ -11,10 +11,6 @@
     <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/wi_key" android:background="@drawable/wg_c_chav" android:padding="9dp" android:contentDescription="Chaves"/>
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Chaves" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" android:maxLines="1"/>
   </LinearLayout>
-  <LinearLayout android:id="@+id/at_senh" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:paddingTop="4dp" android:paddingBottom="2dp">
-    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/wi_lock" android:background="@drawable/wg_c_senh" android:padding="9dp" android:contentDescription="Senhas"/>
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Senhas" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" android:maxLines="1"/>
-  </LinearLayout>
   <LinearLayout android:id="@+id/at_pron" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:paddingTop="4dp" android:paddingBottom="2dp">
     <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/wi_shield" android:background="@drawable/wg_c_pron" android:padding="9dp" android:contentDescription="Pronto"/>
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Pronto" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" android:maxLines="1"/>

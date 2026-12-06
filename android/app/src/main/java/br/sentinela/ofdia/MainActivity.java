@@ -67,6 +67,9 @@ public class MainActivity extends Activity {
         requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, 9);
       }
     });
+    if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED)
+      requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 3);
+    Alarmes.canal(this);
     String acao = acaoDe(getIntent());
     if (acao != null) web.loadUrl(HOME + "#acao=" + acao);
     else if (b != null) web.restoreState(b); else web.loadUrl(HOME);
@@ -76,7 +79,8 @@ public class MainActivity extends Activity {
   static String acaoDe(Intent i) {
     if (i == null) return null; String a = i.getStringExtra("acao");
     if (a == null) return null;
-    for (String ok : new String[]{"alteracao","verbal","chaves","senhas","pronto","checklist","croqui","presos","guias","mensagens"}) if (ok.equals(a)) return a;
+    if (a.matches("^guia:[a-z0-9_]{1,20}$")) return a;
+    for (String ok : new String[]{"alteracao","verbal","chaves","senhas","pronto","checklist","croqui","presos","guias","mensagens","relatorio","normas","procs"}) if (ok.equals(a)) return a;
     return null;
   }
   @Override protected void onNewIntent(Intent i) {
@@ -120,6 +124,7 @@ public class MainActivity extends Activity {
     /** lançamentos feitos pelo widget: entrega ao app e esvazia a fila */
     @JavascriptInterface public String ckFila() { String f = Widgets.sp(MainActivity.this).getString("ckfila", "[]"); Widgets.sp(MainActivity.this).edit().putString("ckfila", "[]").apply(); return f; }
     @JavascriptInterface public String fila() { String f = Widgets.sp(MainActivity.this).getString("fila", "[]"); Widgets.sp(MainActivity.this).edit().putString("fila", "[]").apply(); runOnUiThread(() -> Widgets.atualizarTodos(MainActivity.this)); return f; }
+    @JavascriptInterface public void notificar(String tit, String txt) { Alarmes.avisar(MainActivity.this, tit, txt, (int) (System.currentTimeMillis() % 100000)); }
     @JavascriptInterface public void widgets(String json) { try { Widgets.salvar(MainActivity.this, json); } catch (Exception e) {} }
   }
 

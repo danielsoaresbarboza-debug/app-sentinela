@@ -22,7 +22,7 @@ public class CkMarcar extends BroadcastReceiver {
       JSONArray f = new JSONArray(Widgets.sp(c).getString("ckfila", "[]"));
       f.put(new JSONObject().put("id", id).put("v", v).put("ts", System.currentTimeMillis()).put("svc", i.getStringExtra("svc")));
       Widgets.sp(c).edit().putString("dados", j.toString()).putString("ckfila", f.toString()).apply();
-      Widgets.atualizarTodos(c);
+      Widgets.atualizarTodos(c); Alarmes.agendar(c);
       AppWidgetManager m = AppWidgetManager.getInstance(c);
       m.notifyAppWidgetViewDataChanged(m.getAppWidgetIds(new ComponentName(c, WidgetCk.class)), R.id.ck_list);
     } catch (Exception e) {}

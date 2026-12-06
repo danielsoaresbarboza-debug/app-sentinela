@@ -23,7 +23,7 @@ public class WidgetGuia extends AppWidgetProvider {
       }
       if (gid.equals("__msg")) {
         JSONArray m = new JSONArray(Widgets.sp(c).getString("msgs", "[]")); JSONArray it = new JSONArray();
-        for (int i = 0; i < m.length(); i++) it.put("✉ " + m.getJSONObject(i).optString("t") + "\n" + m.getJSONObject(i).optString("x"));
+        for (int i = 0; i < m.length(); i++) it.put(m.getJSONObject(i).optString("t") + "\n" + m.getJSONObject(i).optString("x"));
         return new JSONObject().put("t", "Mensagens padrão").put("s", "Toque numa mensagem para copiar").put("i", it).put("copia", true);
       }
       JSONArray g = new JSONObject(Widgets.sp(c).getString("guias", "{}")).optJSONArray("g");
