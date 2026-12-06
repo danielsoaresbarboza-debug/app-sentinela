@@ -69,6 +69,8 @@
     <receiver android:name=".Alarmes" android:exported="true">
       <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/></intent-filter>
     </receiver>
+    <receiver android:name=".OrdCiente" android:exported="false"/>
+    <activity android:name=".Discar" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" android:taskAffinity="br.sentinela.ofdia.discar" android:noHistory="true"/>
     <service android:name=".GuiaService" android:permission="android.permission.BIND_REMOTEVIEWS" android:exported="false"/>
     <activity android:name=".GuiaConfig" android:exported="true" android:theme="@style/Tema">
       <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/></intent-filter>

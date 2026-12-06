@@ -21,6 +21,13 @@ public class WidgetGuia extends AppWidgetProvider {
         if (System.currentTimeMillis() > exp || !a.has("i")) return new JSONObject().put("t", "Pronto do armamento").put("s", "🔒 Abra o Sentinela com a senha do dia e a do armamento").put("i", new JSONArray());
         return a;
       }
+      if (gid.equals("__esc") || gid.equals("__ord") || gid.equals("__tel")) {
+        JSONObject x = new JSONObject(Widgets.sp(c).getString("extras", "{}"));
+        if (gid.equals("__esc")) return new JSONObject().put("t", "Escala de serviço").put("s", "Hoje, amanhã e depois · da planilha").put("i", x.optJSONArray("esc") != null ? x.optJSONArray("esc") : new JSONArray()).put("semNum", true);
+        JSONArray a = x.optJSONArray(gid.equals("__ord") ? "ord" : "tel"); JSONArray it = new JSONArray();
+        if (a != null) for (int i = 0; i < a.length(); i++) it.put(a.getJSONObject(i).toString());
+        return new JSONObject().put("t", gid.equals("__ord") ? "Ordens em vigor" : "Telefones dos postos").put("s", gid.equals("__ord") ? "Toque em Ciente depois de ler" : "Toque para abrir o discador").put("i", it).put("tipo", gid.substring(2));
+      }
       if (gid.equals("__msg")) {
         JSONArray m = new JSONArray(Widgets.sp(c).getString("msgs", "[]")); JSONArray it = new JSONArray();
         for (int i = 0; i < m.length(); i++) it.put(m.getJSONObject(i).optString("t") + "\n" + m.getJSONObject(i).optString("x"));
@@ -41,8 +48,11 @@ public class WidgetGuia extends AppWidgetProvider {
     v.setRemoteAdapter(R.id.gu_list, svc);
     v.setEmptyView(R.id.gu_list, R.id.gu_vazio);
     v.setOnClickPendingIntent(R.id.gu_head, Widgets.abrir(c, "guias", 50 + (wid % 1000)));
-    Intent cp = new Intent(c, Copiar.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_HISTORY);
-    v.setPendingIntentTemplate(R.id.gu_list, PendingIntent.getActivity(c, 2000 + (wid % 1000), cp, PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+    String tp = g != null ? g.optString("tipo", "") : "";
+    if (tp.equals("ord")) v.setPendingIntentTemplate(R.id.gu_list, PendingIntent.getBroadcast(c, 3000 + (wid % 1000), new Intent(c, OrdCiente.class), PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+    else if (tp.equals("tel")) v.setPendingIntentTemplate(R.id.gu_list, PendingIntent.getActivity(c, 4000 + (wid % 1000), new Intent(c, Discar.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_HISTORY), PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+    else { Intent cp = new Intent(c, Copiar.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_HISTORY);
+      v.setPendingIntentTemplate(R.id.gu_list, PendingIntent.getActivity(c, 2000 + (wid % 1000), cp, PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT)); }
     return v;
   }
   @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {

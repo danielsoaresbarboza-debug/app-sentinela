@@ -125,6 +125,8 @@ public class MainActivity extends Activity {
     @JavascriptInterface public String ckFila() { String f = Widgets.sp(MainActivity.this).getString("ckfila", "[]"); Widgets.sp(MainActivity.this).edit().putString("ckfila", "[]").apply(); return f; }
     @JavascriptInterface public String fila() { String f = Widgets.sp(MainActivity.this).getString("fila", "[]"); Widgets.sp(MainActivity.this).edit().putString("fila", "[]").apply(); runOnUiThread(() -> Widgets.atualizarTodos(MainActivity.this)); return f; }
     @JavascriptInterface public void notificar(String tit, String txt) { Alarmes.avisar(MainActivity.this, tit, txt, (int) (System.currentTimeMillis() % 100000)); }
+    @JavascriptInterface public void extras(String json) { try { Widgets.sp(MainActivity.this).edit().putString("extras", json).apply(); Widgets.atualizarTodos(MainActivity.this); } catch (Exception e) {} }
+    @JavascriptInterface public String ordFila() { String f = Widgets.sp(MainActivity.this).getString("ordfila", "[]"); Widgets.sp(MainActivity.this).edit().putString("ordfila", "[]").apply(); return f; }
     @JavascriptInterface public void widgets(String json) { try { Widgets.salvar(MainActivity.this, json); } catch (Exception e) {} }
   }
 

@@ -4,6 +4,6 @@
     <TextView android:id="@+id/mi_t" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#E6C675" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end"/>
     <TextView android:id="@+id/mi_x" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textColor="#EEF0E6" android:textSize="14sp" android:maxLines="6" android:ellipsize="end" android:lineSpacingMultiplier="1.08"/>
   </LinearLayout>
-  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_vertical" android:text="Copiar" android:textColor="#1B1608" android:textSize="12sp" android:textStyle="bold"
+  <TextView android:id="@+id/mi_b" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_vertical" android:text="Copiar" android:textColor="#1B1608" android:textSize="12sp" android:textStyle="bold"
       android:background="@drawable/wg_btn_brass" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="7dp" android:paddingBottom="7dp"/>
 </LinearLayout>

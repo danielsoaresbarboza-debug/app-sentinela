@@ -26,6 +26,9 @@ public class GuiaConfig extends Activity {
     TextView h = txt("Qual guia este widget mostra?", 20, 0xFFE6C675); h.setPadding(0, 0, 0, dp(14)); col.addView(h);
     col.addView(op("__arm", "🔒 Pronto do armamento (fuzis e pistolas)"));
     col.addView(op("__msg", "✉ Mensagens padrão (toque para copiar)"));
+    col.addView(op("__esc", "📋 Escala de serviço (hoje, amanhã, depois)"));
+    col.addView(op("__ord", "📌 Ordens em vigor (com Ciente)"));
+    col.addView(op("__tel", "📞 Telefones dos postos (toque para ligar)"));
     String[][] pad = {{"parada","Parada Diária"},{"pernoite","Pernoite"},{"re","Regras de Engajamento"},{"recwa","Recomendações do serviço"}};
     JSONArray g = null;
     try { g = new JSONObject(Widgets.sp(this).getString("guias", "{}")).optJSONArray("g"); } catch (Exception e) {}
