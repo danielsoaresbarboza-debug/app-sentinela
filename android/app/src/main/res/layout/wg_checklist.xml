@@ -1,0 +1,24 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/wg_root"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:background="@drawable/wg_bg" android:padding="14dp">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+    <TextView android:id="@+id/wg_k" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+        android:text="PRÓXIMA ATIVIDADE" android:textColor="#E6C675" android:textSize="10sp" android:textStyle="bold" android:letterSpacing="0.15"/>
+    <ImageView android:id="@+id/wg_alt" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/wi_plus"
+        android:background="@drawable/wg_c_alt" android:padding="6dp" android:contentDescription="Lançar alteração"/>
+  </LinearLayout>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+    <TextView android:id="@+id/wg_hora" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="--:--" android:textColor="#FFFFFF" android:textSize="30sp" android:textStyle="bold"/>
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="12dp">
+      <TextView android:id="@+id/wg_t" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" android:ellipsize="end"
+          android:text="Abra o Sentinela" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold"/>
+      <TextView android:id="@+id/wg_sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end"
+          android:textColor="#A9B09A" android:textSize="11sp"/>
+    </LinearLayout>
+  </LinearLayout>
+  <ProgressBar android:id="@+id/wg_bar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="6dp"
+      android:max="100" android:progress="0" android:progressDrawable="@drawable/wg_bar"/>
+  <TextView android:id="@+id/wg_prog" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+      android:textColor="#CFD4C4" android:textSize="11sp" android:maxLines="1" android:ellipsize="end"/>
+</LinearLayout>

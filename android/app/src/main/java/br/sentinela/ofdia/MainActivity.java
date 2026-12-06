@@ -67,7 +67,22 @@ public class MainActivity extends Activity {
         requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, 9);
       }
     });
-    if (b != null) web.restoreState(b); else web.loadUrl(HOME);
+    String acao = acaoDe(getIntent());
+    if (acao != null) web.loadUrl(HOME + "#acao=" + acao);
+    else if (b != null) web.restoreState(b); else web.loadUrl(HOME);
+  }
+
+  /** atalhos dos widgets: só ações conhecidas */
+  static String acaoDe(Intent i) {
+    if (i == null) return null; String a = i.getStringExtra("acao");
+    if (a == null) return null;
+    for (String ok : new String[]{"alteracao","verbal","chaves","senhas","pronto","checklist","croqui"}) if (ok.equals(a)) return a;
+    return null;
+  }
+  @Override protected void onNewIntent(Intent i) {
+    super.onNewIntent(i); setIntent(i);
+    String a = acaoDe(i);
+    if (a != null && web != null) web.evaluateJavascript("window.acaoExt?acaoExt('" + a + "'):(location.hash='acao=" + a + "')", null);
   }
 
   void abrirFora(String url) {
@@ -97,6 +112,8 @@ public class MainActivity extends Activity {
       } catch (Exception e) { runOnUiThread(() -> Toast.makeText(MainActivity.this, "Não foi possível salvar o arquivo", Toast.LENGTH_LONG).show()); }
     }
     @JavascriptInterface public void abrir(String url) { runOnUiThread(() -> abrirFora(url)); }
+    /** dados para os widgets (horários, contagens e títulos das atividades) */
+    @JavascriptInterface public void widgets(String json) { try { Widgets.salvar(MainActivity.this, json); } catch (Exception e) {} }
   }
 
   @Override public void onRequestPermissionsResult(int rc, String[] p, int[] g) {
