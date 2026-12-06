@@ -35,6 +35,10 @@ public class Widgets {
     for (int id : a) m.updateAppWidget(id, checklist(c));
     int[] b = m.getAppWidgetIds(new ComponentName(c, WidgetAtalhos.class));
     for (int id : b) m.updateAppWidget(id, atalhos(c));
+    int[] dc = m.getAppWidgetIds(new ComponentName(c, WidgetDica.class));
+    if (dc.length > 0) new WidgetDica().onUpdate(c, m, dc);
+    int[] gu = m.getAppWidgetIds(new ComponentName(c, WidgetGuia.class));
+    if (gu.length > 0) new WidgetGuia().onUpdate(c, m, gu);
     agendar(c);
   }
 

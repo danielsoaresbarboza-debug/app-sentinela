@@ -76,7 +76,7 @@ public class MainActivity extends Activity {
   static String acaoDe(Intent i) {
     if (i == null) return null; String a = i.getStringExtra("acao");
     if (a == null) return null;
-    for (String ok : new String[]{"alteracao","verbal","chaves","senhas","pronto","checklist","croqui"}) if (ok.equals(a)) return a;
+    for (String ok : new String[]{"alteracao","verbal","chaves","senhas","pronto","checklist","croqui","presos","guias"}) if (ok.equals(a)) return a;
     return null;
   }
   @Override protected void onNewIntent(Intent i) {
@@ -113,6 +113,8 @@ public class MainActivity extends Activity {
     }
     @JavascriptInterface public void abrir(String url) { runOnUiThread(() -> abrirFora(url)); }
     /** dados para os widgets (horários, contagens e títulos das atividades) */
+    /** guias e instruções para os widgets grandes e a instrução do dia */
+    @JavascriptInterface public void guias(String json) { try { Widgets.sp(MainActivity.this).edit().putString("guias", json).apply(); Widgets.atualizarTodos(MainActivity.this); } catch (Exception e) {} }
     @JavascriptInterface public void widgets(String json) { try { Widgets.salvar(MainActivity.this, json); } catch (Exception e) {} }
   }
 

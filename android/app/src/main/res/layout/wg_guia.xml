@@ -1,0 +1,12 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:background="@drawable/wg_bg" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="14dp" android:paddingBottom="6dp">
+  <LinearLayout android:id="@+id/gu_head" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="8dp">
+    <TextView android:id="@+id/gu_t" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Guia do serviço"
+        android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/gu_s" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#E6C675" android:textSize="12sp"/>
+  </LinearLayout>
+  <ListView android:id="@+id/gu_list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:divider="#22FFFFFF" android:dividerHeight="1dp"/>
+  <TextView android:id="@+id/gu_vazio" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center"
+      android:text="Abra o Sentinela uma vez para carregar este guia." android:textColor="#A9B09A" android:textSize="13sp"/>
+</LinearLayout>

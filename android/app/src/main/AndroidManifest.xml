@@ -19,5 +19,41 @@
       <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_atalhos_info"/>
     </receiver>
+    <receiver android:name=".WidgetIcone$Alteracao" android:exported="false" android:label="Sentinela · + Alteração">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_icone_info"/>
+    </receiver>
+    <receiver android:name=".WidgetIcone$Verbal" android:exported="false" android:label="Sentinela · + Verbal">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_icone_info"/>
+    </receiver>
+    <receiver android:name=".WidgetIcone$Chaves" android:exported="false" android:label="Sentinela · Chaves">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_icone_info"/>
+    </receiver>
+    <receiver android:name=".WidgetIcone$Senhas" android:exported="false" android:label="Sentinela · Senhas">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_icone_info"/>
+    </receiver>
+    <receiver android:name=".WidgetIcone$Pronto" android:exported="false" android:label="Sentinela · Pronto Armt">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_icone_info"/>
+    </receiver>
+    <receiver android:name=".WidgetIcone$Presos" android:exported="false" android:label="Sentinela · Presos">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_icone_info"/>
+    </receiver>
+    <receiver android:name=".WidgetDica" android:exported="false" android:label="Sentinela · Instrução do dia">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_dica_info"/>
+    </receiver>
+    <receiver android:name=".WidgetGuia" android:exported="false" android:label="Sentinela · Guia em tela cheia">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_guia_info"/>
+    </receiver>
+    <service android:name=".GuiaService" android:permission="android.permission.BIND_REMOTEVIEWS" android:exported="false"/>
+    <activity android:name=".GuiaConfig" android:exported="true" android:theme="@style/Tema">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/></intent-filter>
+    </activity>
   </application>
 </manifest>
