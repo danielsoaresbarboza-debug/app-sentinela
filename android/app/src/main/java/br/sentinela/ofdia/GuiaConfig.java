@@ -24,6 +24,8 @@ public class GuiaConfig extends Activity {
     LinearLayout col = new LinearLayout(this); col.setOrientation(LinearLayout.VERTICAL); col.setPadding(dp(18), dp(28), dp(18), dp(18));
     col.setBackgroundColor(0xFF0B0F0A);
     TextView h = txt("Qual guia este widget mostra?", 20, 0xFFE6C675); h.setPadding(0, 0, 0, dp(14)); col.addView(h);
+    col.addView(op("__arm", "🔒 Pronto do armamento (fuzis e pistolas)"));
+    col.addView(op("__msg", "✉ Mensagens padrão (toque para copiar)"));
     String[][] pad = {{"parada","Parada Diária"},{"pernoite","Pernoite"},{"re","Regras de Engajamento"},{"recwa","Recomendações do serviço"}};
     JSONArray g = null;
     try { g = new JSONObject(Widgets.sp(this).getString("guias", "{}")).optJSONArray("g"); } catch (Exception e) {}

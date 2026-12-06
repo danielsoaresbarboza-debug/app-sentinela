@@ -14,11 +14,11 @@ import java.util.List;
 public class GuiaService extends RemoteViewsService {
   @Override public RemoteViewsFactory onGetViewFactory(Intent i) { return new Fab(getApplicationContext(), i.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0)); }
   static class Fab implements RemoteViewsFactory {
-    final Context c; final int wid; final List<String> L = new ArrayList<>();
+    final Context c; final int wid; final List<String> L = new ArrayList<>(); boolean copia;
     Fab(Context c, int wid) { this.c = c; this.wid = wid; }
     public void onCreate() {}
     public void onDataSetChanged() {
-      L.clear(); JSONObject g = WidgetGuia.guia(c, wid);
+      L.clear(); JSONObject g = WidgetGuia.guia(c, wid); copia = g != null && g.optBoolean("copia");
       if (g != null) { JSONArray a = g.optJSONArray("i"); if (a != null) for (int k = 0; k < a.length(); k++) L.add(a.optString(k)); }
     }
     public void onDestroy() {}
@@ -29,6 +29,7 @@ public class GuiaService extends RemoteViewsService {
       v.setTextViewText(R.id.gi_n, cab ? "" : String.valueOf(numero(p)));
       v.setTextViewText(R.id.gi_t, cab ? t.substring(2).toUpperCase() : t);
       v.setTextColor(R.id.gi_t, cab ? 0xFFE6C675 : 0xFFEEF0E6);
+      if (copia) { int q = t.indexOf("\n"); v.setTextViewText(R.id.gi_n, "⧉"); v.setOnClickFillInIntent(R.id.gi_root, new Intent().putExtra("txt", q > 0 ? t.substring(q + 1) : t)); }
       return v;
     }
     int numero(int p) { int n = 0; for (int k = 0; k <= p; k++) { if (L.get(k).startsWith("▸ ")) n = 0; else n++; } return n; }

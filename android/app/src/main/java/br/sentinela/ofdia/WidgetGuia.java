@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetProvider;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.app.PendingIntent;
 import android.widget.RemoteViews;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -14,6 +15,17 @@ public class WidgetGuia extends AppWidgetProvider {
   static JSONObject guia(Context c, int wid) {
     try {
       String gid = Widgets.sp(c).getString("guia_" + wid, "parada");
+      if (gid.equals("__arm")) {
+        long exp = 0; try { exp = Long.parseLong(Widgets.sp(c).getString("armExp", "0")); } catch (Exception e) {}
+        JSONObject a = new JSONObject(Widgets.sp(c).getString("arm", "{}"));
+        if (System.currentTimeMillis() > exp || !a.has("i")) return new JSONObject().put("t", "Pronto do armamento").put("s", "🔒 Abra o Sentinela com a senha do dia e a do armamento").put("i", new JSONArray());
+        return a;
+      }
+      if (gid.equals("__msg")) {
+        JSONArray m = new JSONArray(Widgets.sp(c).getString("msgs", "[]")); JSONArray it = new JSONArray();
+        for (int i = 0; i < m.length(); i++) it.put("✉ " + m.getJSONObject(i).optString("t") + "\n" + m.getJSONObject(i).optString("x"));
+        return new JSONObject().put("t", "Mensagens padrão").put("s", "Toque numa mensagem para copiar").put("i", it).put("copia", true);
+      }
       JSONArray g = new JSONObject(Widgets.sp(c).getString("guias", "{}")).optJSONArray("g");
       if (g != null) for (int i = 0; i < g.length(); i++) if (gid.equals(g.getJSONObject(i).optString("id"))) return g.getJSONObject(i);
     } catch (Exception e) {}
@@ -29,6 +41,8 @@ public class WidgetGuia extends AppWidgetProvider {
     v.setRemoteAdapter(R.id.gu_list, svc);
     v.setEmptyView(R.id.gu_list, R.id.gu_vazio);
     v.setOnClickPendingIntent(R.id.gu_head, Widgets.abrir(c, "guias", 50 + (wid % 1000)));
+    Intent cp = new Intent(c, Copiar.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_HISTORY);
+    v.setPendingIntentTemplate(R.id.gu_list, PendingIntent.getActivity(c, 2000 + (wid % 1000), cp, PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
     return v;
   }
   @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {

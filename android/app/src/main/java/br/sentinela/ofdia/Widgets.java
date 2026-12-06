@@ -24,6 +24,13 @@ public class Widgets {
     return PendingIntent.getActivity(c, req, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
   }
 
+  static PendingIntent lancar(Context c, String tipo, int req) {
+    Intent i = new Intent(c, Lancar.class).setAction("sentinela.lancar." + tipo).putExtra("tipo", tipo)
+      .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NO_HISTORY);
+    return PendingIntent.getActivity(c, req, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+  }
+  static int fila(Context c) { try { return new JSONArray(sp(c).getString("fila", "[]")).length(); } catch (Exception e) { return 0; } }
+
   /** recebe os dados do app e redesenha todos os widgets */
   public static void salvar(Context c, String json) {
     sp(c).edit().putString("dados", json).apply();
@@ -45,7 +52,7 @@ public class Widgets {
   static RemoteViews checklist(Context c) {
     RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.wg_checklist);
     v.setOnClickPendingIntent(R.id.wg_root, abrir(c, "checklist", 1));
-    v.setOnClickPendingIntent(R.id.wg_alt, abrir(c, "alteracao", 2));
+    v.setOnClickPendingIntent(R.id.wg_alt, lancar(c, "alt", 2));
     String js = sp(c).getString("dados", null);
     if (js == null) {
       v.setTextViewText(R.id.wg_k, "SENTINELA · CHECKLIST");
@@ -81,14 +88,15 @@ public class Widgets {
       int alt = j.optInt("alt");
       v.setTextViewText(R.id.wg_prog, feitas + "/" + tot + (late > 0 ? " · " + late + " atrasada" + (late > 1 ? "s" : "") : "") + (alt > 0 ? " · " + alt + " alteração" + (alt > 1 ? "ões" : "") : ""));
       v.setProgressBar(R.id.wg_bar, Math.max(tot, 1), feitas, false);
+      int fl = fila(c); if (fl > 0) v.setTextViewText(R.id.wg_prog, fl + " lançamento(s) aguardando · abra o Sentinela");
     } catch (Exception e) { v.setTextViewText(R.id.wg_t, "Abra o Sentinela"); }
     return v;
   }
 
   static RemoteViews atalhos(Context c) {
     RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.wg_atalhos);
-    v.setOnClickPendingIntent(R.id.at_alt, abrir(c, "alteracao", 11));
-    v.setOnClickPendingIntent(R.id.at_verb, abrir(c, "verbal", 12));
+    v.setOnClickPendingIntent(R.id.at_alt, lancar(c, "alt", 11));
+    v.setOnClickPendingIntent(R.id.at_verb, lancar(c, "verb", 12));
     v.setOnClickPendingIntent(R.id.at_chav, abrir(c, "chaves", 13));
     v.setOnClickPendingIntent(R.id.at_senh, abrir(c, "senhas", 14));
     v.setOnClickPendingIntent(R.id.at_pron, abrir(c, "pronto", 15));

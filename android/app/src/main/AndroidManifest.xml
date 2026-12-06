@@ -51,6 +51,12 @@
       <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_guia_info"/>
     </receiver>
+    <receiver android:name=".WidgetIcone$Mensagens" android:exported="false" android:label="Sentinela · Mensagens">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_icone_info"/>
+    </receiver>
+    <activity android:name=".Lancar" android:exported="false" android:theme="@android:style/Theme.Material.Dialog.NoActionBar" android:excludeFromRecents="true" android:taskAffinity="br.sentinela.ofdia.lancar" android:noHistory="true" android:windowSoftInputMode="stateAlwaysVisible|adjustResize"/>
+    <activity android:name=".Copiar" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" android:taskAffinity="br.sentinela.ofdia.copiar" android:noHistory="true"/>
     <service android:name=".GuiaService" android:permission="android.permission.BIND_REMOTEVIEWS" android:exported="false"/>
     <activity android:name=".GuiaConfig" android:exported="true" android:theme="@style/Tema">
       <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/></intent-filter>

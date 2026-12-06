@@ -76,7 +76,7 @@ public class MainActivity extends Activity {
   static String acaoDe(Intent i) {
     if (i == null) return null; String a = i.getStringExtra("acao");
     if (a == null) return null;
-    for (String ok : new String[]{"alteracao","verbal","chaves","senhas","pronto","checklist","croqui","presos","guias"}) if (ok.equals(a)) return a;
+    for (String ok : new String[]{"alteracao","verbal","chaves","senhas","pronto","checklist","croqui","presos","guias","mensagens"}) if (ok.equals(a)) return a;
     return null;
   }
   @Override protected void onNewIntent(Intent i) {
@@ -115,6 +115,10 @@ public class MainActivity extends Activity {
     /** dados para os widgets (horários, contagens e títulos das atividades) */
     /** guias e instruções para os widgets grandes e a instrução do dia */
     @JavascriptInterface public void guias(String json) { try { Widgets.sp(MainActivity.this).edit().putString("guias", json).apply(); Widgets.atualizarTodos(MainActivity.this); } catch (Exception e) {} }
+    @JavascriptInterface public void arm(String json, String exp) { try { Widgets.sp(MainActivity.this).edit().putString("arm", json).putString("armExp", exp).apply(); Widgets.atualizarTodos(MainActivity.this); } catch (Exception e) {} }
+    @JavascriptInterface public void msgs(String json) { try { Widgets.sp(MainActivity.this).edit().putString("msgs", json).apply(); Widgets.atualizarTodos(MainActivity.this); } catch (Exception e) {} }
+    /** lançamentos feitos pelo widget: entrega ao app e esvazia a fila */
+    @JavascriptInterface public String fila() { String f = Widgets.sp(MainActivity.this).getString("fila", "[]"); Widgets.sp(MainActivity.this).edit().putString("fila", "[]").apply(); runOnUiThread(() -> Widgets.atualizarTodos(MainActivity.this)); return f; }
     @JavascriptInterface public void widgets(String json) { try { Widgets.salvar(MainActivity.this, json); } catch (Exception e) {} }
   }
 
@@ -124,6 +128,7 @@ public class MainActivity extends Activity {
   @Override protected void onActivityResult(int rc, int res, Intent d) {
     if (rc == 7 && fileCb != null) { fileCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, d)); fileCb = null; }
   }
+  @Override protected void onResume() { super.onResume(); if (web != null) web.evaluateJavascript("window.filaImport&&filaImport()", null); }
   @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); web.saveState(o); }
   @Override public void onBackPressed() { web.evaluateJavascript("(function(){try{var d=document.querySelector('dialog[open]');if(d){closeSheet();return 1}if(typeof R!=='undefined'&&(R.sub||R.tab!=='painel')){navGo('painel');return 1}}catch(e){}return 0})()", r -> { if (!"1".equals(r)) MainActivity.super.onBackPressed(); }); }
 }
