@@ -118,6 +118,7 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void arm(String json, String exp) { try { Widgets.sp(MainActivity.this).edit().putString("arm", json).putString("armExp", exp).apply(); Widgets.atualizarTodos(MainActivity.this); } catch (Exception e) {} }
     @JavascriptInterface public void msgs(String json) { try { Widgets.sp(MainActivity.this).edit().putString("msgs", json).apply(); Widgets.atualizarTodos(MainActivity.this); } catch (Exception e) {} }
     /** lançamentos feitos pelo widget: entrega ao app e esvazia a fila */
+    @JavascriptInterface public String ckFila() { String f = Widgets.sp(MainActivity.this).getString("ckfila", "[]"); Widgets.sp(MainActivity.this).edit().putString("ckfila", "[]").apply(); return f; }
     @JavascriptInterface public String fila() { String f = Widgets.sp(MainActivity.this).getString("fila", "[]"); Widgets.sp(MainActivity.this).edit().putString("fila", "[]").apply(); runOnUiThread(() -> Widgets.atualizarTodos(MainActivity.this)); return f; }
     @JavascriptInterface public void widgets(String json) { try { Widgets.salvar(MainActivity.this, json); } catch (Exception e) {} }
   }

@@ -42,6 +42,9 @@ public class Widgets {
     for (int id : a) m.updateAppWidget(id, checklist(c));
     int[] b = m.getAppWidgetIds(new ComponentName(c, WidgetAtalhos.class));
     for (int id : b) m.updateAppWidget(id, atalhos(c));
+    int[] ck = m.getAppWidgetIds(new ComponentName(c, WidgetCk.class));
+    for (int id : ck) m.updateAppWidget(id, WidgetCk.montar(c, id));
+    if (ck.length > 0) m.notifyAppWidgetViewDataChanged(ck, R.id.ck_list);
     int[] dc = m.getAppWidgetIds(new ComponentName(c, WidgetDica.class));
     if (dc.length > 0) new WidgetDica().onUpdate(c, m, dc);
     int[] gu = m.getAppWidgetIds(new ComponentName(c, WidgetGuia.class));
@@ -113,6 +116,9 @@ public class Widgets {
       if (prox == 0) return;
       Intent i = new Intent(c, WidgetChecklist.class).setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE)
         .putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, AppWidgetManager.getInstance(c).getAppWidgetIds(new ComponentName(c, WidgetChecklist.class)));
+      Intent i2 = new Intent(c, WidgetCk.class).setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE)
+        .putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, AppWidgetManager.getInstance(c).getAppWidgetIds(new ComponentName(c, WidgetCk.class)));
+      ((AlarmManager) c.getSystemService(Context.ALARM_SERVICE)).set(AlarmManager.RTC, prox + 75000, PendingIntent.getBroadcast(c, 79, i2, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
       PendingIntent pi = PendingIntent.getBroadcast(c, 77, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
       ((AlarmManager) c.getSystemService(Context.ALARM_SERVICE)).set(AlarmManager.RTC, prox + 70000, pi);
     } catch (Exception e) {}

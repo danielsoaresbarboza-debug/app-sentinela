@@ -3,4 +3,5 @@
   <string name="wg_at_desc">Lançar alteração, ordem verbal, chaves, senhas e pronto</string>
   <string name="wg_dc_desc">Um procedimento ou recomendação, trocado 6 vezes por dia</string>
   <string name="wg_gu_desc">Guia em tela cheia com rolagem: parada, pernoite, regras de engajamento…</string>
+  <string name="wg_ckc_desc">Checklist completo: atrasadas, próximas e feitas, com ✓ para marcar</string>
 </resources>
